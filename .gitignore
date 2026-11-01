@@ -1,0 +1,31 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+.aws/
+
+# Private project logs and evidence
+gateway-*.md
+evidence/
+*.log
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local data and model storage
+models/
+data/
+ollama_data/
+open_webui_data/
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
