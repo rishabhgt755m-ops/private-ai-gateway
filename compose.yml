@@ -29,10 +29,48 @@ services:
       - open-webui
     ports:
       - "127.0.0.1:8443:443"
+      - "10.77.0.1:18443:443"
     volumes:
       - ./caddy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
+    restart: unless-stopped
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    volumes:
+      - /:/rootfs:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    privileged: false
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    depends_on:
+      - prometheus
+    environment:
+      GF_SERVER_ROOT_URL: "https://10.77.0.1:18443/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    restart: unless-stopped
+
+  gpu-exporter:
+    build: ./monitoring/gpu-exporter
+    image: private-ai-gpu-exporter:local
+    gpus: all
     restart: unless-stopped
 
 volumes:
@@ -40,3 +78,5 @@ volumes:
   open_webui_data:
   caddy_data:
   caddy_config:
+  prometheus_data:
+  grafana_data:

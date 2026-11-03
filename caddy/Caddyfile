@@ -4,5 +4,12 @@
 
 https://10.77.0.1 {
     tls internal
-    reverse_proxy open-webui:8080
+
+    handle /grafana/* {
+        reverse_proxy grafana:3000
+    }
+
+    handle {
+        reverse_proxy open-webui:8080
+    }
 }
