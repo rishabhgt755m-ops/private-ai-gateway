@@ -5,6 +5,15 @@
 https://10.77.0.1 {
     tls internal
 
+    log {
+        output stdout
+        format filter {
+            wrap json
+            request delete
+            resp_headers delete
+        }
+    }
+
     handle /grafana/* {
         reverse_proxy grafana:3000
     }

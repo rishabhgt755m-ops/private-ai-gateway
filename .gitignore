@@ -29,3 +29,6 @@ open_webui_data/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local Compose configuration backups
+compose.yml.pre-*
