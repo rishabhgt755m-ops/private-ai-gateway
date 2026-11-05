@@ -32,3 +32,8 @@ Thumbs.db
 
 # Local Compose configuration backups
 compose.yml.pre-*
+
+# Private project reference documents and handoff archives
+private-ai-gateway-blueprint.md
+PROJECT_2_PRIVATE_AI_GATEWAY_IMPLEMENTATION_HANDBOOK.md
+*Private_AI_Gateway*Cumulative*.zip
