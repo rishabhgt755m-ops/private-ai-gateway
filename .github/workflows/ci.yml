@@ -26,3 +26,24 @@ jobs:
 
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
+
+  build:
+    name: Build analyser image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -f analyser/Dockerfile -t private-ai-analyser:ci .
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: private-ai-analyser:ci
+          format: table
+          severity: CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+
