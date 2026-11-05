@@ -1,0 +1,20 @@
+services:
+  analyser:
+    image: ${ANALYSER_IMAGE:?Set ANALYSER_IMAGE to the approved ECR image reference}
+    profiles:
+      - analyser
+    command:
+      - python
+      - -m
+      - analyser
+      - --input
+      - /data/input/events.jsonl
+      - --reports
+      - /data/reports
+    volumes:
+      - ./analyser-input:/data/input:ro
+      - analyser_reports:/data/reports
+    restart: "no"
+
+volumes:
+  analyser_reports:

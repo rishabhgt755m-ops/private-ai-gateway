@@ -37,3 +37,9 @@ compose.yml.pre-*
 private-ai-gateway-blueprint.md
 PROJECT_2_PRIVATE_AI_GATEWAY_IMPLEMENTATION_HANDBOOK.md
 *Private_AI_Gateway*Cumulative*.zip
+
+# Private analyser input
+analyser-input/
+
+# Private AWS IAM configuration
+/aws/
