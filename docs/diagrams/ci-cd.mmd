@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph GITHUB["GitHub (source + Actions)"]
+    PUSH["Push / PR"] --> TEST["Python checks and tests"]
+    TEST --> BUILD["Docker image build"]
+    BUILD --> SCAN["Trivy scan\n(fixable CRITICAL policy)"]
+  end
+  SCAN -->|"main push only"| OIDC["GitHub OIDC token"]
+  subgraph AWS["AWS image-delivery boundary"]
+    OIDC --> IAM["Scoped AWS IAM role\nshort-lived credentials"]
+    IAM --> ECR[("Private Amazon ECR\nGit SHA image tag")]
+  end
+  ECR -->|"Operator authenticates + pulls"| LOCAL["Local Docker host"]
+  subgraph PRIVATE["Local processing boundary"]
+    LOCAL --> RUN["Non-root analyser job"]
+    RUN -->|"Sanitised incident summaries"| OLLAMA["Local Ollama model"]
+    RUN --> REPORT["Private Markdown report"]
+  end
+  classDef safe fill:#e8f2fd,stroke:#467db6,color:#162c42;
+  classDef local fill:#e9f5ec,stroke:#528867,color:#193827;
+  class GITHUB,PUSH,TEST,BUILD,SCAN,OIDC,IAM,ECR safe;
+  class LOCAL,RUN,OLLAMA,REPORT local;
