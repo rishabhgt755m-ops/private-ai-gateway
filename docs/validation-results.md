@@ -44,3 +44,13 @@ The previous monitoring phase recorded actual Prometheus/Grafana signals from a 
 ## Evidence limitations
 
 The raw JSON responses, synthetic input and incident reports remain private. Public charts are derived from the small reviewed measured dataset. The code, configuration and prior test logs should not be treated as proof that every security or recovery scenario was executed. Further verification is required before making claims of unattended reboot recovery, wider remote VPN coverage or operational high availability.
+
+## 30 November 2026 browser and monitoring follow-up
+
+The Windows browser loaded the Open WebUI login and completed a Qwen 2.5 7B response when using the Caddy listener bound to the WireGuard interface. A separate localhost listener returned HTTP 200 to `curl -k` from both WSL and Windows, but showed an empty page in an Edge browser during the observed session. The cause was not isolated. Therefore the observed HTTP response from localhost is **not** presented as evidence of successful browser rendering.
+
+After the Grafana service was started, the authenticated dashboard showed live GPU temperature, memory, utilisation and power series; the container CPU and container memory panels displayed **No data** during the captured window. These panels are not being described as verified working telemetry.
+
+Both WSL and the GPU exporter container reported the same idle NVIDIA driver reading: **0% utilisation, 57°C, 1.62 W**. This confirms that the exporter was not applying an incorrect power conversion, but it does **not** independently verify total GPU electrical consumption. Power-limit telemetry was unavailable from that WSL query. The plotted power value remains driver-reported and should not be interpreted as a hardware-efficiency claim.
+
+Reviewed original screenshots were cropped/redacted to exclude browser tabs, dates, usernames, account details and other personal context. The public repository should receive only the reviewed images, never unedited raw captures or private evidence bundles.
