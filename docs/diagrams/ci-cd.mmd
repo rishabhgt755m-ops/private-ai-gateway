@@ -1,0 +1,10 @@
+flowchart LR
+    SRC[GitHub PR or push] --> TEST[Python syntax and unit tests]
+    TEST --> BUILD[Build analyser image]
+    BUILD --> TRIVY[Trivy security scan]
+    TRIVY --> DECISION{Push to main?}
+    DECISION -->|No| PR[Validation only, no ECR push]
+    DECISION -->|Yes| OIDC[GitHub OIDC and scoped AWS role]
+    OIDC --> ECR[(Private ECR, Git SHA image)]
+    ECR -.->|Manual pull| LOCAL[Operator-controlled local execution]
+    LOCAL --> OLLAMA[Local Ollama inference]

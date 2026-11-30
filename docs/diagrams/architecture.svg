@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="850" viewBox="0 0 1480 850">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#52647d"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<rect x="250" y="160" width="1190" height="630" rx="14" fill="#fafbfd" stroke="#9babbd" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="475" y="210" width="930" height="550" rx="14" fill="#ffffff" stroke="#a3b4bd" stroke-width="1.5" stroke-dasharray="8 5"/>
+<path d="M200 352.0 L285 352.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M450 352.0 L500 352.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M675 352.0 L770 352.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M950 352.0 L1055 352.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1170.0 458 L1170.0 391" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<path d="M1055 496.0 L950 496.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1055 664.0 L950 664.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M770 664.0 L675 664.0" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<path d="M587.5 391 L587.5 626" stroke="#52647d" stroke-width="2.2" fill="none" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<text x="35" y="52" fill="#172b47" font-size="30" font-weight="bold">Private AI Gateway | Local architecture</text>
+<text x="35" y="94" fill="#172b47" font-size="17" font-weight="normal">Trusted LAN access  |  Local GPU inference  |  Monitoring and incident analysis</text>
+<text x="280" y="188" fill="#172b47" font-size="18" font-weight="bold">Windows 11 laptop</text>
+<text x="500" y="235" fill="#172b47" font-size="17" font-weight="bold">WSL2 / Docker Desktop</text>
+<text x="505" y="275" fill="#59718c" font-size="13" font-weight="bold">01  ACCESS AND INFERENCE</text>
+<text x="770" y="435" fill="#59718c" font-size="13" font-weight="bold">02  INCIDENT ANALYSIS</text>
+<text x="702" y="591" fill="#59718c" font-size="13" font-weight="bold">03  OBSERVABILITY</text>
+<rect x="30" y="313" width="170" height="78" rx="9" fill="#ecf2f9" stroke="#607d9f" stroke-width="1.6"/>
+<text x="115.0" y="345.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Android client</text><text x="115.0" y="369.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Trusted LAN peer</text>
+<rect x="285" y="313" width="165" height="78" rx="9" fill="#ecf2f9" stroke="#607d9f" stroke-width="1.6"/>
+<text x="367.5" y="345.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">WireGuard</text><text x="367.5" y="369.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Windows endpoint</text>
+<rect x="500" y="313" width="175" height="78" rx="9" fill="#ecf2f9" stroke="#607d9f" stroke-width="1.6"/>
+<text x="587.5" y="345.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Caddy</text><text x="587.5" y="369.0" text-anchor="middle" fill="#5a6a7b" font-size="13">HTTPS gateway</text>
+<rect x="770" y="313" width="180" height="78" rx="9" fill="#edf5ee" stroke="#64856b" stroke-width="1.6"/>
+<text x="860.0" y="345.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Open WebUI</text><text x="860.0" y="369.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Authenticated interface</text>
+<rect x="1055" y="313" width="230" height="78" rx="9" fill="#edf5ee" stroke="#64856b" stroke-width="1.6"/>
+<text x="1170.0" y="345.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Ollama</text><text x="1170.0" y="369.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Local NVIDIA GPU</text>
+<rect x="770" y="458" width="180" height="76" rx="9" fill="#f5f7fa" stroke="#8995a5" stroke-width="1.6"/>
+<text x="860.0" y="489.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Private report</text><text x="860.0" y="513.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Markdown output</text>
+<rect x="1055" y="458" width="230" height="76" rx="9" fill="#edf5ee" stroke="#64856b" stroke-width="1.6"/>
+<text x="1170.0" y="489.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Python analyser</text><text x="1170.0" y="513.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Grouped incidents</text>
+<rect x="500" y="626" width="175" height="76" rx="9" fill="#f5f7fa" stroke="#8995a5" stroke-width="1.6"/>
+<text x="587.5" y="657.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Grafana</text><text x="587.5" y="681.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Dashboards and alerts</text>
+<rect x="770" y="626" width="180" height="76" rx="9" fill="#f5f7fa" stroke="#8995a5" stroke-width="1.6"/>
+<text x="860.0" y="657.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">Prometheus</text><text x="860.0" y="681.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Metrics collection</text>
+<rect x="1055" y="626" width="230" height="76" rx="9" fill="#f5f7fa" stroke="#8995a5" stroke-width="1.6"/>
+<text x="1170.0" y="657.0" text-anchor="middle" fill="#233447" font-size="16" font-weight="bold">GPU exporter + cAdvisor</text><text x="1170.0" y="681.0" text-anchor="middle" fill="#5a6a7b" font-size="13">Telemetry</text>
+<text x="36" y="824" fill="#172b47" font-size="14" font-weight="normal">Scope: authorised WireGuard client on the same LAN. No public VPN ingress, automated rollout or high availability.</text>
+<text x="605" y="553" fill="#59718c" font-size="12" font-weight="bold">Grafana route</text>
+</svg>
