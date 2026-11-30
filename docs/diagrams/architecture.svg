@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="710" viewBox="0 0 1100 710" role="img" aria-labelledby="title desc">
+<title id="title">Private AI Gateway architecture</title>
+<desc id="desc">LAN WireGuard client reaches Windows, WSL2 Docker Desktop, Caddy, Open WebUI and local Ollama GPU model. Grafana and Prometheus observe services. GitHub Actions and private ECR supply the analyser image without hosting inference.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#1f2f40}.boundary{fill:#f3f7fb;stroke:#6583a0;stroke-width:2;stroke-dasharray:8 4}.node{fill:#fff;stroke:#526a82;stroke-width:1.7}.local{fill:#eaf5ee;stroke:#45805c;stroke-width:2}.cloud{fill:#eef1fd;stroke:#5868a7;stroke-width:2}.title{font-size:19px;font-weight:bold}.name{font-size:15px;font-weight:bold}.small{font-size:12px}.arrow{fill:none;stroke:#405a74;stroke-width:2;marker-end:url(#arr)}.dashed{stroke-dasharray:6 5}.note{fill:#516475;font-size:13px}</style>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#405a74"/></marker></defs>
+<text x="26" y="37" class="title">Private AI Gateway — single-node reference architecture</text>
+<text x="26" y="58" class="note">Green = local/private processing   ·   Purple = image delivery   ·   Dashed = trust boundary</text>
+<rect class="boundary" x="25" y="88" width="765" height="585" rx="16"/>
+<text x="45" y="115" class="title">Windows 11 host · local RTX 4060 GPU</text>
+<rect class="node" x="44" y="147" width="165" height="72" rx="9"/><text class="name" x="62" y="176">Approved LAN peer</text><text class="small" x="62" y="195">Android · WireGuard</text>
+<rect class="node" x="256" y="147" width="183" height="72" rx="9"/><text class="name" x="272" y="176">Windows WireGuard</text><text class="small" x="272" y="195">Trusted-LAN pilot</text>
+<path class="arrow" d="M209 183 H256"/>
+<rect class="boundary" x="45" y="250" width="724" height="395" rx="12"/>
+<text x="62" y="276" class="name">Ubuntu WSL2 / Docker Desktop services</text>
+<rect class="local" x="70" y="304" width="148" height="67" rx="8"/><text class="name" x="117" y="329">Caddy</text><text class="small" x="84" y="350">HTTPS routing</text>
+<rect class="local" x="272" y="304" width="167" height="67" rx="8"/><text class="name" x="316" y="328">Open WebUI</text><text class="small" x="299" y="351">User login</text>
+<rect class="local" x="507" y="304" width="225" height="67" rx="8"/><text class="name" x="565" y="328">Ollama</text><text class="small" x="527" y="351">Local GPU inference</text>
+<path class="arrow" d="M347 219 V243 H144 V304"/>
+<path class="arrow" d="M218 338 H272"/><path class="arrow" d="M439 338 H507"/>
+<rect class="node" x="70" y="414" width="167" height="65" rx="8"/><text class="name" x="115" y="439">Grafana</text><text class="small" x="85" y="459">Dashboard / alert</text>
+<rect class="node" x="276" y="414" width="170" height="65" rx="8"/><text class="name" x="313" y="439">Prometheus</text><text class="small" x="298" y="459">Metrics collection</text>
+<rect class="node" x="498" y="414" width="232" height="65" rx="8"/><text class="name" x="532" y="439">GPU / cAdvisor</text><text class="small" x="525" y="459">Exporter metrics</text>
+<path class="arrow" d="M144 371 V392 H153 V414"/><path class="arrow" d="M276 446 H237"/><path class="arrow" d="M498 446 H446"/>
+<rect class="local" x="276" y="535" width="196" height="68" rx="8"/><text class="name" x="314" y="561">Log analyser</text><text class="small" x="295" y="581">Synthetic / bounded events</text>
+<rect class="node" x="541" y="535" width="189" height="68" rx="8"/><text class="name" x="557" y="561">Private Markdown</text><text class="small" x="574" y="581">incident report</text>
+<path class="arrow" d="M472 570 H541"/><path class="arrow dashed" d="M372 535 V508 H621 V371"/>
+<rect class="cloud" x="835" y="147" width="228" height="80" rx="9"/><text class="name" x="876" y="177">GitHub Actions</text><text class="small" x="864" y="199">Test · build · Trivy · OIDC</text>
+<rect class="cloud" x="835" y="275" width="228" height="80" rx="9"/><text class="name" x="869" y="305">AWS IAM + ECR</text><text class="small" x="853" y="326">Private analyser image</text>
+<path class="arrow" d="M948 227 V275"/>
+<path class="arrow dashed" d="M835 338 H802 V569 H472"/>
+<text class="note" x="822" y="505">Operator-controlled</text><text class="note" x="833" y="522">image pull</text>
+<text class="note" x="810" y="636">AWS does NOT host inference</text>
+<text class="note" x="35" y="690">Illustrates implemented relationships; not a claim of internet VPN ingress or high availability.</text>
+</svg>
