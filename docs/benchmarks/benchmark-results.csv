@@ -1,0 +1,7 @@
+model,run,prompt_tokens,output_tokens,generation_tokens_per_second,ollama_total_seconds,wall_seconds,peak_observed_gpu_mib
+llama3.2:latest,1,64,128,97.06,1.345,1.590,2553
+llama3.2:latest,2,64,128,95.94,1.358,1.556,2553
+llama3.2:latest,3,64,128,94.40,1.371,1.573,2553
+qwen2.5:7b,1,70,110,48.40,2.303,2.564,4651
+qwen2.5:7b,2,70,110,47.97,2.341,2.556,4651
+qwen2.5:7b,3,70,110,49.12,2.269,2.499,4651
